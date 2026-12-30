@@ -1,0 +1,113 @@
+# Théo Ollier
+
+> Just wrapped up an internship as an Applied AI Engineer at Blynt AI, a voice AI lab pushing frontier speech models, based in Paris. 23 years old.
+
+Looking for a 6-month internship starting February 2027. Flexible: as early as January, as late as March.
+
+This is the agent view of my site: the same content as the desk, in plain text.
+
+## Resume
+**Blynt AI**, Founding Intern, AI Applied Engineer (Jun – Dec 2026 · Paris)
+- Built an ASR evaluation framework with custom metrics, and an LLM-as-judge calibrated against expert grades.
+- Contributed to PEFT and GRPO fine-tuning of ASR models, working directly with PhD researchers.
+- Developed reusable automated and agentic workflows, shifting focus from execution to judgment.
+- Deployed the go-to-market foundations of an early-stage startup with agentic workflows.
+
+- **EDHEC Business School**: MSc in Management, Data Science Applied to Finance (2024 – 2028)
+- **Centrale Lille**: Engineering coursework: applied maths, physics, programming (2024 – 2025)
+- **Classes préparatoires ECG, Commercia**: Advanced maths, economics, philosophy (2021 – 2024)
+
+- **Machine learning**: PyTorch · Hugging Face · MLX · Tinker · NVIDIA NeMo · LoRA/PEFT · GRPO · W&B
+- **LLMs & agents**: LangGraph · LangSmith · RAG · LLM-as-judge · Claude & Mistral APIs · n8n
+- **Code & deploy**: Python · SQL · JavaScript · Git · Docker
+- **Go-to-market**: Clay · lemlist · Attio · Linear · Figma
+
+Side projects:
+- **Le Prompt**: a podcast co-hosted with friends. Three episodes out.
+
+## What I work on
+- **On voice**: I spent a big part of my internship listening to data, annotating it, then running evaluations on it.
+- **On local AI**: Local AI inhabits me. The next step is about quantization, and evaluations on local AI, using your own data and keeping your privacy. That's what I'm building with Kibo. This is the point of everything: something very personal, customized to you.
+- **On ML**: I apply ML end to end: the data, the fine-tuning, and the test that says whether it worked.
+- **how I work**: Data is a commodity. Most of my work is harnessing models around what fits me: Clay, lemlist, Apollo, running tests, building evals.
+
+## On voice
+Evaluations:
+As an AI applied engineer working on go-to-market, I use AI assistants a lot. AI helps you work faster and better. Yet the bottleneck isn't generating anymore. It's judging.
+In voice, WER is not always enough. You have to go further: what do you need to flag, and is your model really good? I work on finding the right metrics for that.
+- I built an LLM-as-a-judge grid, calibrated against human grades.
+- I helped build a pre-annotation tool.
+- I helped build report frameworks and evaluation reports.
+- Failure analysis: telling a model problem apart from a pipeline, prompt or grader problem. Once, a big "gain" was a bug: French hard-coded as the language, on English audio. Rerun clean: no gain.
+- Eval datasets: golden sets checked by ear, and test sets written by hand.
+Metrics: WER · B-WER on the words that matter (names, entities) · entity exact-match · text normalization before scoring · golden sets checked by ear
+- A model is only as good as the test you ran on it.
+- LLM judge: fixed rubric, both answer orders, agreement checked against humans.
+- A reward that can be fooled will be fooled.
+
+My best lesson: compute and intelligence are good, but judgement is the scarce resource.
+I fine-tuned a pre-annotator for dialog acts (it tags what each turn of a call does: a question, an answer, a confirmation…) with the Tinker API from Thinking Machines.
+
+Voice apps I build:
+- speech → 3D: an open-model experiment: a Qwen3-4B LoRA that builds a 3D scene while you are still speaking, and revises itself ("four meters, no, three"). (https://huggingface.co/tollier/speech-to-3d-scene-qwen3-4b-lora)
+
+## On local AI
+- Kibo: Build your own AI model from your data. Each model is a cassette: a base model plus a LoRA trained on you. A new cassette ships only if it wins at least 60% of blind A/B comparisons. (copies style · learns taste · sharpens judgement)
+> The technology to build is mostly the filter, the judge of you, not the generator.
+
+What I'm exploring:
+- quantization
+- evaluations on local AI, on your own data
+- privacy: your data stays with you
+
+## On machine learning
+- **Dialog-act pre-annotator**: NLP on call transcripts: it tags what each turn does (a question, an answer, a confirmation…). Qwen3.5-4B + LoRA, fine-tuned with Tinker, scored on field turns never seen in training.
+- **speech → 3D**: A Qwen3-4B LoRA trained on my Mac with MLX, on a dataset distilled from Claude Opus where every example passes a validator. (https://huggingface.co/tollier/speech-to-3d-scene-qwen3-4b-lora)
+- **Deepfake detection**: Real vs fake on 60K images in PyTorch: a small CNN, ResNet18, VGG16 and a ViT, each fine-tuned head first, then fully. The ViT wins (95.8% accuracy, 0.996 ROC-AUC). (https://github.com/Pennywis404/deepfake-detection-cnn-vit)
+
+What I learned:
+- Synthetic data and distillation: a big model writes the data, a validator keeps what is right.
+- Your corrections are free preference pairs (DPO, KTO).
+- Define good metrics first. The reward comes after.
+- Look for leaks before celebrating a score: once, half my benchmark shared its scripts with training.
+
+## On go-to-market engineering
+1. define: who we sell to, and a scoring rubric I wrote
+2. discover: market maps, meetups, hiring and community signals
+3. qualify: scrape the site, an LLM judges the fit, then score
+4. decide: one card per company worth it
+5. reach: invitations are automated, every message is written by a person
+6. learn: a log after each round
+I built the workflows, the CRM schema, the scorer and the qualification pipelines.
+
+What I learned:
+- The best customers are the ones whose audio is hard.
+- I retired my own qualifier as too noisy and adopted existing tools.
+- Tools never send messages. People do.
+- Before calling a drop a problem, ask what the round was meant to measure.
+
+## How I work: Claude Code + Notion
+- **My rules**: A global CLAUDE.md: listen first, small steps, I decide, a diagram at the end.
+- **Memory**: One memory per project, so decisions survive from one session to the next.
+- **Skills**: Recipes I wrote and reuse: research (brief a startup), knw (turn what I learn into notes), tool (a card for each tool I find), post-it (a to-do board per project).
+- **Connected**: GitHub, Slack, Linear, Notion, Clay and Granola, plugged in through MCP.
+- **Notion**: Where project notes and decisions live. Claude reads them and writes there.
+- **Shipped**: 11 data-pipeline skills delivered to my team's repo: they stay after I leave.
+
+## In progress (todo.txt)
+- [ ] local ai: an agent on my mac that learns from my corrections
+- [ ] bf soup: evolve BF programs that write programs
+- [ ] test how well speech models understand french phone calls
+- [x] hackathon, mistral × stanford law (https://github.com/Pennywis404/Hackathon)
+- [ ] write "on voice", "on local AI", "on agents"
+
+## Design × build × ship
+Let's build something together. The best way to reach me is LinkedIn.
+
+## Links
+- [LinkedIn](https://www.linkedin.com/in/theo-ollier)
+- [GitHub](https://github.com/Pennywis404)
+- [Hugging Face](https://huggingface.co/tollier)
+
+## Note
+The title "Hi, I'm Theo." on the human view is the output of a real BF program running in the page.
